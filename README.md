@@ -1,246 +1,133 @@
 # CHESTS IN THE MAPS
-## Wiki
-维基百科链接：[[Link]](https://mcplayer123-develop.github.io/CITM-Wiki)\
-Wiki Link: [[Link]](https://mcplayer123-develop.github.io/CITM-Wiki)
-## 项目概述
-《Chests in the Maps》是一款类 Minecraft 的冒险游戏，分为**C++ 控制台版（Release Version）** 和**网页版（Canary Version）** 两个版本。核心玩法围绕「随机地图探索→宝箱收集→怪物击杀→下界冒险→成就达成」展开，兼具完整的游戏系统与轻量化的游玩体验。
-## CHESTS IN THE MAPS Release Version 简介
-这是基于 C++ 控制台开发的完整版本，依赖 Windows 控制台库实现，具备丰富的游戏系统与自定义功能，适合 C++ 学习者研究控制台图形化、游戏逻辑开发。
-### 1. 核心功能总览
-|模块|功能说明|
-|---|---|
-|地图生成|随机生成主世界 / 下界地图，包含墙壁、空地、宝箱、怪物、传送门，保证地图通路可玩|
-|玩家系统|生命值、饱食度、金钱、背包系统，支持移动、攻击、道具使用等基础操作|
-|怪物系统|主世界（僵尸、骷髅）、下界（熔岩僵尸、燃烧骷髅、烈焰人），区分近战 / 远程攻击|
-|道具系统|矿石、药水、末影珍珠、打火石、录音带（播放音乐）、末地钥匙等多样道具|
-|交互系统|开箱子、商店买卖、吃东西、查看背包 / 成就，交互逻辑完整|
-|指令系统|支持 /kill、/tp、/give、/gamemode 等 MC 风格作弊指令|
-|存档系统|自动保存地图、背包、坐标、怪物状态到本地文件，支持读取存档|
-|成就系统|8 个游戏成就，解锁后实时提示，引导游戏流程|
-### 2. 核心数据结构
-#### 全局变量
-- 地图：`overworld[N][N]`（主世界）、`nether[N][N]`（下界）
-- 玩家：坐标`x/y`、方向`fx`、生命值`hp`、饱食度`full`、金钱`money`
-- 背包：`inventory[30]` 存储所有道具数量
-- 怪物：结构体`MobData`存储坐标、生命值、朝向，按类型分数组管理
-#### 枚举与映射
-- 方块枚举：定义主世界 / 下界所有方块的数字 ID（泥土、墙壁、宝箱等）
-- 映射表：`num_to_char_mp`（数字转显示字符）、`block_color`（控制台方块颜色）
-### 3. 核心函数解析
-```cpp
-// Entity
-void update_mobs_overworld();
-void update_mobs_nether();
-void check_attack_overworld();
-void check_attack_nether();
-// Map
-void print_map();
-void print_map_Nether();
-void generation_wall();
-void generation_world();
-void generation_world_nether();
-void checkRoad();
-int nether_block_check();
-// UI & Gameplay
-void title_screen();
-void options();
-void chest();
-void chest_nether();
-void shop();
-void useItem();
-void useItem_nether();
-void eatFood();
-void view_inventory();
-void view_advencements();
-void command();
-void statistic();
-int game_menu();
-// Game Logic
-void game_overworld();
-void game_nether();
-// Save & Load
-void read_game_data();
-void write_game_data();
-// Easter egg
-void eggs_mcplayer123();
-```
-### 4. 怪物 AI
-- 追踪：3 格范围内自动向玩家移动
-- 攻击：近战怪物贴身造成伤害；远程怪物（骷髅 / 烈焰人）发射箭矢 / 火焰弹
-- 状态：受击后切换显示样式，死亡掉落道具
-### 5. 操作指南
-|按键|功能|
-|---|---|
-|`W/A/S/D`|上下左右移动|
-|`K`|攻击相邻怪物|
-|`O`|打开前方箱子|
-|`E`|查看背包|
-|`Q`|吃东西恢复饱食度|
-|`U`|使用道具|
-|`P`|查看成就|
-|`/`|输入作弊指令（需开启作弊）|
-|`1`|切换调试模式|
-|`R`|返回主界面|
->提示：你可以在选项里按键绑定
-### 6. 游戏流程
-1. 启动游戏：选择新建世界 / 读取存档
-2. 主世界冒险：移动→开箱子→击杀怪物获取资源
-3. 解锁传送门：用打火石激活终点传送门，解锁成就
-4. 下界挑战：对抗熔岩僵尸、烈焰人等更强怪物
-5. 完成目标：击杀烈焰人获取末地钥匙，解锁最终内容
-6. 死亡机制：生存模式掉落物品，冒险模式直接结束游戏
-### 7. 运行说明
-- 编译器：支持 Dev-C++、Code::Blocks、Visual Studio
-- 系统：Windows（依赖`windows.h`、`conio.h`控制台库）
-- 存档文件：自动生成`chest-game-data.dat`（地图 / 背包 / 怪物数据）、`skin.txt`（玩家自定义皮肤）
+
+## 项目简介
+《CHESTS IN THE MAPS》是一款风格类似 Minecraft 的 C++ 控制台冒险游戏。
+玩家将在随机生成的地图中探索、开箱子、收集资源、击败怪物，并前往下界与末地继续挑战。
+
+## 核心玩法
+- 随机生成主世界、下界和末地地图，地图包含墙壁、空地、箱子、怪物和传送门。
+- 控制玩家移动、攻击怪物、打开箱子、使用物品、购买或出售道具。
+- 收集圆石、煤炭、铁、金、红石、青金石、绿宝石和钻石等资源。
+- 使用末影珍珠、治疗药水、伤害药水、打火石、录音带和末地钥匙等道具。
+- 与僵尸、骷髅、熔岩僵尸、烈焰人、燃烧骷髅和末影人战斗。
+- 解锁成就，探索商店、下界传送门、末地传送门和本地存档系统。
+
+## 游戏系统
+- 玩家系统：生命值、饱食度、金钱、背包和物品栏。
+- 地图系统：随机地图生成、路线生成、方块渲染和三维维度切换。
+- 怪物系统：近战与远程怪物、追踪、攻击和掉落机制。
+- 商店系统：购买或出售物品，并使用金钱交换稀有道具。
+- 指令系统：支持 /kill、/tp、/give、/gamerule、/setblock、/gamemode 和 /summon 等指令。
+- 存档系统：保存地图、背包、玩家状态和怪物状态，也可以读取已有存档。
+- 成就与统计：记录成就解锁、开箱、战斗、移动、食物、药水和录音带使用情况。
+
+## 基本操作
+- W/A/S/D：移动。
+- K：攻击。
+- O：打开箱子。
+- E：打开物品栏。
+- Q：吃食物。
+- U：使用物品。
+- P：查看成就。
+- /：输入指令。
+- 1：进入调试模式。
+- R：返回主界面。
+
+提示：按键可在游戏内的“按键绑定”选项中重新设置。
+
+## 游戏流程
+1. 启动游戏并选择开始游戏或读取存档。
+2. 在主世界探索，开箱子并击败怪物获取资源。
+3. 使用打火石激活下界传送门。
+4. 在下界挑战更强的怪物，并获取末地相关资源。
+5. 使用末地钥匙进入末地。
+6. 完成探索目标并解锁相关成就。
+
+## 项目结构
+- Code/：游戏主逻辑、实体、地图、界面、存档与玩家实现。
+- Lib/：主要游戏模块的头文件。
+- Language/：多语言文本。
+- Saves/：玩家存档与游戏设置。
+- Soundtrack/：游戏音乐和音效。
+- cmake-build-debug/：CMake 调试构建目录。
+
+## 运行方式
+方式一：打开项目并运行 Code/main.cpp。
+
+方式二：直接运行：
+- CITM_a0.9.1_s260808.exe
+- cmake-build-debug/CITM_a0.9.1_s260808.exe
+
+注意：本项目需要 Windows 控制台环境，并使用 windows.h、conio.h 等 Windows 控制台库。
+如果小熊猫 C++ 中出现中文乱码，请在 main.cpp 中将：
+SetConsoleOutputCP(65001);
+改为：
+SetConsoleOutputCP(936);
+
 ---
-## CHESTS IN THE MAPS Canary Version 介绍
-网页版无需下载安装，可通过浏览器直接访问游玩，轻量化设计适配多设备，核心玩法围绕「地图探索 + 宝箱收集」展开，新增下界关卡作为进阶内容。
-### 1. 访问地址
-[https://chests-game.pages.dev/](https://chests-game.pages.dev/)
-### 2. 核心功能
-|功能入口|说明|
-|---|---|
-|🎮 开始游戏|进入核心玩法，开启地图探索|
-|🏆 成就进度|查看成就完成情况，明确探索目标|
-|📂 读取存档|加载过往游戏进度，无需重新开始|
-|⚙️ 游戏设置|调整基础游玩参数，适配操作习惯|
-### 3. 核心玩法线索
-- 核心：地图探索 + 宝箱收集 / 解锁，包含多难度地图场景、隐藏宝箱线索
-- 下界关卡：作为进阶内容，提供更高挑战性的探索机制与宝箱奖励
-- 轻量化：无安装依赖，浏览器直接运行，操作简洁易上手
-> 注：更多玩法细节（如具体操作、宝箱奖励、地图类型）可通过页面「开始游戏」体验完整内容。
----
-## 版本对比
-|维度|C++ 控制台版|网页版|
-|---|---|---|
-|运行环境|Windows（依赖控制台库）|任意浏览器（跨平台）|
-|功能完整度|全系统（存档、作弊、AI 等）|轻量化核心玩法|
-|上手难度|需编译运行，适合开发者|即开即玩，适合普通玩家|
-|特色|可研究源码，自定义扩展|无需安装，跨设备游玩|
----
-## 适合人群
-- C++ 控制台版：适合 C++ 初学者学习控制台图形化、数据存储、游戏逻辑开发
-- 网页版：适合所有玩家快速体验轻量化的地图探索与宝箱冒险玩法
+
 # CHESTS IN THE MAPS
-## Project Overview
-*Chests in the Maps* is an adventure game in the style of Minecraft, available in two versions: the **C++ Console Version (Release Version)** and the **Web Version (Canary Version)**. The core gameplay revolves around "random map exploration → chest collection → monster slaying → Nether adventure → achievement completion", featuring a complete game system combined with a lightweight gaming experience.
----
-## Introduction to CHESTS IN THE MAPS Release Version
-This is a full-featured version developed based on the C++ console, implemented using Windows console libraries. It has a rich game system and custom functions, making it suitable for C++ learners to study console graphics and game logic development.
-### 1. Core Function Overview
-|Module|Function Description|
-|---|---|
-|Map Generation|Randomly generates Overworld/Nether maps containing walls, open spaces, chests, monsters, and portals, ensuring playable map pathways|
-|Player System|Health points, hunger level, money, inventory system, supporting basic operations such as movement, attack, and item usage|
-|Monster System|Overworld (Zombies, Skeletons), Nether (Lava Zombies, Blazing Skeletons, Blazes), distinguishing melee/ranged attacks|
-|Item System|Diverse items including ores, potions, Ender Pearls, Flint and Steel, tapes (play music), End Keys, etc.|
-|Interaction System|Opening chests, shop trading, eating food, checking inventory/achievements, with complete interaction logic|
-|Command System|Supports MC-style cheat commands like /kill, /tp, /give, /gamemode|
-|Save System|Automatically saves maps, inventory, coordinates, and monster states to local files, supporting save file reading|
-|Achievement System|8 game achievements with real-time notification upon unlocking, guiding the gameplay flow|
-### 2. Core Data Structures
-#### Global Variables
-- Maps: `overworld[N][N]` (Overworld), `nether[N][N]` (Nether)
-- Player: coordinates `x/y`, facing `fx`, health `hp`, hunger `full`, money `money`
-- Inventory: `inventory[30]` stores all item quantities
-- Monsters: `MobData` struct storing coordinates, health, facing, managed in typed arrays
-#### Enums & Mappings
-- Block Enums: Define numeric IDs for all overworld/nether blocks (dirt, wall, chest, etc.)
-- Mapping Tables: `num_to_char_mp` (number to display character), `block_color` (console block colors)
-### 3. Core Function Overview
-```cpp
-// Entity
-void update_mobs_overworld();
-void update_mobs_nether();
-void check_attack_overworld();
-void check_attack_nether();
-// Map
-void print_map();
-void print_map_Nether();
-void generation_wall();
-void generation_world();
-void generation_world_nether();
-void checkRoad();
-int nether_block_check();
-// UI & Gameplay
-void title_screen();
-void options();
-void chest();
-void chest_nether();
-void shop();
-void useItem();
-void useItem_nether();
-void eatFood();
-void view_inventory();
-void view_advencements();
-void command();
-void statistic();
-int game_menu();
-// Game Logic
-void game_overworld();
-void game_nether();
-// Save & Load
-void read_game_data();
-void write_game_data();
-// Easter egg
-void eggs_mcplayer123();
-```
-### 4. Monster AI
-- Tracking: Automatically moves toward player within 3 tiles range
-- Attack: Melee monsters deal damage up close; ranged monsters (Skeletons / Blazes) fire arrows / fire charges
-- State: Switches display style upon taking damage, drops items on death
-### 5. Controls
-|Key|Function|
-|---|---|
-|`W/A/S/D`|Move up/down/left/right|
-|`K`|Attack adjacent monster|
-|`O`|Open chest in front|
-|`E`|View inventory|
-|`Q`|Eat food to restore hunger|
-|`U`|Use item|
-|`P`|View achievements|
-|`/`|Enter cheat command (requires cheats enabled)|
-|`1`|Toggle debug mode|
-|`R`|Return to main screen|
->Tip: You can rebind keys in Options
-### 6. Game Flow
-1. Launch: Start a new world or load a save
-2. Overworld Adventure: Move → open chests → kill monsters for resources
-3. Unlock Portal: Use Flint and Steel on the end portal, unlock achievement
-4. Nether Challenge: Fight stronger monsters like Lava Zombies and Blazes
-5. End Goal: Kill Blazes to obtain End Key, unlock final content
-6. Death Mechanic: Survival mode drops items; Hardcore mode ends the game
-### 7. Build Instructions
-- Compilers: Dev-C++, Code::Blocks, Visual Studio
-- Platform: Windows (depends on `windows.h`, `conio.h` console libraries)
-- Save Files: Auto-generated `chest-game-data.dat` (map/inventory/monster data), `skin.txt` (custom player skin)
----
-## Introduction to CHESTS IN THE MAPS Canary Version
-The web version requires no download or installation — play directly in your browser. Lightweight design adapts to multiple devices, with core gameplay centered around "map exploration + chest collection", featuring a new Nether level as advanced content.
-### 1. URL
-[https://chests-game.pages.dev/](https://chests-game.pages.dev/)
-### 2. Core Features
-|Feature|Description|
-|---|---|
-|🎮 Start Game|Enter core gameplay, begin map exploration|
-|🏆 Achievement Progress|View achievement completion status, clarify exploration goals|
-|📂 Load Save|Load previous game progress, no need to restart|
-|⚙️ Settings|Adjust basic gameplay parameters|
-### 3. Core Gameplay Hints
-- Core: Map exploration + chest collection/unlocking, with multiple difficulty map scenes and hidden chest clues
-- Nether Level: Advanced content offering higher-challenge exploration mechanics and chest rewards
-- Lightweight: No installation dependencies, runs directly in browser, simple controls
-> Note: For more gameplay details (specific controls, chest rewards, map types), experience the full content via the "Start Game" page.
----
-## Version Comparison
-|Aspect|C++ Console Version|Web Version|
-|---|---|---|
-|Platform|Windows (console library)|Any browser (cross-platform)|
-|Feature Completeness|Full systems (saves, cheats, AI, etc.)|Lightweight core gameplay|
-|Difficulty|Requires compilation, developer-oriented|Instant play, player-oriented|
-|Highlights|Source code study & custom extension|No installation, cross-device play|
----
-## Target Audience
-- C++ Console Version: Suitable for C++ beginners to study console graphics, data storage, and game logic development
-- Web Version: Suitable for all players to quickly experience lightweight map exploration and chest adventure gameplay
+
+## Project Introduction
+CHESTS IN THE MAPS is a Minecraft-inspired adventure game built with C++ for the Windows console.
+Players explore randomly generated maps, open chests, collect resources, defeat monsters, and continue their journey through the Nether and the End.
+
+## Core Gameplay
+- Explore randomly generated Overworld, Nether, and End maps containing walls, open spaces, chests, monsters, and portals.
+- Move, attack, open chests, use items, and trade with the shop.
+- Collect stone, coal, iron, gold, redstone, lapis lazuli, emeralds, and diamonds.
+- Use Ender Pearls, healing potions, splash damage potions, flint and steel, tapes, and End Keys.
+- Battle zombies, skeletons, lava zombies, blazes, burning skeletons, and endermen.
+- Unlock achievements and explore the Nether, the End, the shop, and the save system.
+
+## Game Systems
+- Player system: health, hunger, money, inventory, and item use.
+- Map system: random world generation, route generation, block rendering, and dimension switching.
+- Monster system: melee and ranged enemies, tracking, attacks, and item drops.
+- Shop system: buy and sell items with in-game money.
+- Command system: supports /kill, /tp, /give, /gamerule, /setblock, /gamemode, and /summon.
+- Save system: stores the map, inventory, player state, and monster state, with save loading support.
+- Achievements and statistics: tracks unlocks, chest openings, combat, movement, food, potions, and tape usage.
+
+## Controls
+- W/A/S/D: Move.
+- K: Attack.
+- O: Open a chest.
+- E: Open the inventory.
+- Q: Eat food.
+- U: Use an item.
+- P: View achievements.
+- /: Enter a command.
+- 1: Enter debug mode.
+- R: Return to the main screen.
+
+You can rebind keys in the game's key-binding options.
+
+## Game Flow
+1. Start the game or load an existing save.
+2. Explore the Overworld, open chests, and defeat monsters for resources.
+3. Use flint and steel to activate the Nether portal.
+4. Fight stronger Nether monsters and gather End-related resources.
+5. Use an End Key to enter the End.
+6. Complete exploration goals and unlock achievements.
+
+## Project Structure
+- Code/: Main game logic, entities, maps, UI, saves, and player implementation.
+- Lib/: Header files for the main game modules.
+- Language/: Localized text.
+- Saves/: Player saves and game settings.
+- Soundtrack/: Music and sound effects.
+- cmake-build-debug/: CMake debug build files.
+
+## How to Run
+Option 1: Open the project and run Code/main.cpp.
+
+Option 2: Run one of these executables:
+- CITM_a0.9.1_s260808.exe
+- cmake-build-debug/CITM_a0.9.1_s260808.exe
+
+Note: This project requires a Windows console environment and uses Windows console libraries such as windows.h and conio.h.
+If Chinese text appears garbled in Dev-C++ or a similar compiler, change:
+SetConsoleOutputCP(65001);
+to:
+SetConsoleOutputCP(936);
