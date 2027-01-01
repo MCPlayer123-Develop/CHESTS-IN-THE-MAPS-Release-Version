@@ -1,0 +1,56 @@
+[
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\main.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\main.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/main.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/main.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\game.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\game.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/game.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/game.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\game_nether.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\game_nether.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/game_nether.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/game_nether.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\game_end.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\game_end.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/game_end.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/game_end.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\entity.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\entity.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/entity.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/entity.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\ui.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\ui.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/ui.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/ui.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\map.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\map.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/map.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/map.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\save.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\save.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/save.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/save.cpp.obj"
+},
+{
+  "directory": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug",
+  "command": "\"C:\\Program Files\\JetBrains\\CLion 2026.3.2.1\\bin\\mingw\\bin\\c++.exe\" -g -std=gnu++26 -fdiagnostics-color=always -o CMakeFiles\\CITM_a0.9.1_s260808.dir\\Code\\player.cpp.obj -c \"E:\\Workspace\\Develop\\Alpha 0.9.1-snapshot260808\\CITM_a0.9.1_s260808\\Code\\player.cpp\"",
+  "file": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/Code/player.cpp",
+  "output": "E:/Workspace/Develop/Alpha 0.9.1-snapshot260808/CITM_a0.9.1_s260808/cmake-build-debug/CMakeFiles/CITM_a0.9.1_s260808.dir/Code/player.cpp.obj"
+}
+]
